@@ -5,9 +5,9 @@
   "repository": "PiraticaX/Q-Studio-Website",
   "canonical": "https://q-studio.qiris.in",
   "contact": "info@qiris.in",
-  "formEndpoint": "https://formsubmit.co/ajax/info@qiris.in",
-  "formActivated": false,
-  "noticeVersion": "2026-12-16.1",
+  "formEndpoint": "https://formspree.io/f/mljnllll",
+  "formActivated": true,
+  "noticeVersion": "2026-12-16.2",
   "assets": [
     {
       "id": "mac",

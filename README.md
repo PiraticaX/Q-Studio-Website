@@ -7,7 +7,7 @@ Independent public website for QIRIS's free Desktop preview and original researc
 - GitHub Pages serves static HTML/CSS/JS on `q-studio.qiris.in`.
 - GitHub Releases stores the two preview installers, 30 project archives and the complete library bundle. Binaries are not committed to Git history.
 - A visitor enters name, email, optional phone and affirmative download-purpose consent.
-- FormSubmit.co forwards a `download_requested` notification to `info@qiris.in`, the public alias of the QIRIS business mailbox.
+- Formspree forwards a `download_requested` notification to `info@qiris.in`, the public alias of the QIRIS business mailbox.
 - Only after the service acknowledges the request does the browser start the selected release download. No visitor download email is sent.
 - Public release assets can be downloaded independently; this flow is not authentication, DRM, an installation counter or evidence of a completed download.
 - No AWS resources, hosted Q-Studio API, database server, SMTP password, private API key or visitor-data Git repository is involved.
@@ -24,7 +24,7 @@ The project generator imports Q-Studio's scientific core: set `PYTHONPATH` to th
 
 `main` publishes through `.github/workflows/pages.yml`. GitHub Pages must be enabled with Actions as the build source. The sole DNS change is a CNAME for `q-studio` to `piraticax.github.io`; leave the root website, MX and other mail records unchanged. Configure the Pages custom domain and enforce HTTPS once its certificate is provisioned.
 
-`data/config.json` is public configuration, not secret storage. Its `formActivated` flag must stay false until the owner activates the FormSubmit receiver and a test notification is verified. Do not claim email delivery from an HTTP acknowledgement alone. See OPERATIONS.md.
+`data/config.json` is public configuration, not secret storage. Its `formActivated` flag must stay false until the owner activates the Formspree linked recipient and a test notification is verified. Do not claim email delivery from an HTTP acknowledgement alone. See OPERATIONS.md.
 
 ## Release limits
 

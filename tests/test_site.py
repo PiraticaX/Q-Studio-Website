@@ -27,7 +27,7 @@ class SiteTests(unittest.TestCase):
    t=p.read_text();self.assertIn('name="phone"',t);self.assertIn('Phone number <small>optional',t);self.assertNotIn('name="phone" required',t);self.assertNotIn('type="checkbox" checked',t)
  def test_publishing_is_static_and_aws_free(self):
   workflow=(R/'.github/workflows/pages.yml').read_text();self.assertIn('actions/deploy-pages',workflow);self.assertNotIn('AWS_',workflow)
-  config=json.loads((R/'data/config.json').read_text());self.assertEqual(config['contact'],'info@qiris.in');self.assertEqual(config['formEndpoint'],'https://formsubmit.co/ajax/info@qiris.in')
+  config=json.loads((R/'data/config.json').read_text());self.assertEqual(config['contact'],'info@qiris.in');self.assertEqual(config['formEndpoint'],'https://formspree.io/f/mljnllll')
  def test_preview_limits_are_visible(self):
   t=(R/'downloads/index.html').read_text();self.assertIn('Unsigned',t);self.assertIn('qualification is pending',t)
 if __name__=='__main__':unittest.main()

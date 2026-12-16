@@ -34,16 +34,16 @@ form.addEventListener('submit',async e=>{
  if(form.elements.website.value)return;
  if(!config.formActivated){result.textContent='Download notifications are being activated. Please contact info@qiris.in or return shortly. Your details have not been submitted.';result.classList.add('error');return;}
  const endpoint=new URL(config.formEndpoint);
- if(endpoint.origin!=='https://formsubmit.co' || !endpoint.pathname.startsWith('/ajax/'))throw Error('Unapproved form provider');
+ if(endpoint.origin!=='https://formspree.io' || !/^\/f\/[a-zA-Z0-9]+$/.test(endpoint.pathname))throw Error('Unapproved form provider');
  busy=true;const submit=form.querySelector('[type=submit]');submit.disabled=true;submit.textContent='Recording your request…';
  try{
   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},credentials:'omit',referrerPolicy:'strict-origin',signal:AbortSignal.timeout(25000),body:JSON.stringify({
    name,email,phone:phone||'Not provided',item:selected.title,item_id:selected.id,filename:selected.filename,version:selected.version||config.version,
    event:'download_requested',requested_at:new Date().toISOString(),notice_version:config.noticeVersion,purpose:'Provide the requested download and keep a download-request record; no marketing consent requested or granted.',
-   consent:'Affirmatively accepted download privacy notice',adult_requestor:'Adult requesting with their own details',_subject:`Q-Studio download request — ${selected.title}`,_template:'table',_url:config.canonical+'/downloads/'
+   consent:'Affirmatively accepted download privacy notice',adult_requestor:'Adult requesting with their own details',_subject:`Q-Studio download request — ${selected.title}`,_url:config.canonical+'/downloads/'
   })});
   let data;try{data=await response.json();}catch{throw Error('The download notification could not be confirmed. Please try again.');}
-  if(!response.ok || ![true,'true'].includes(data.success))throw Error('The download notification could not be confirmed. Please try again or contact info@qiris.in.');
+  if(!response.ok || data.ok!==true)throw Error('The download notification could not be confirmed. Please try again or contact info@qiris.in.');
   const url=releaseUrl(selected);form.classList.add('hidden');const success=document.querySelector('#download-success');success.dataset.visible='true';
   const link=document.querySelector('#download-link');link.href=url;link.textContent=`Download ${selected.title}`;
   result.textContent='Your request was accepted. The download is starting. If it does not start, use the button below.';

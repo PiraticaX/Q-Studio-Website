@@ -3,8 +3,8 @@
 ## Activation and truthful state
 
 1. Verify that info@qiris.in receives mail through its business-mailbox alias. No SMTP credential is used by this site.
-2. Send one clearly marked owner test to FormSubmit.co from the deployed site's origin.
-3. The mailbox owner must click the legitimate FormSubmit activation link. This authorises the service to forward requests to that receiver; no password should be shared in chat or committed.
+2. Send one clearly marked owner test to Formspree from the deployed site's origin.
+3. The mailbox owner must click the legitimate Formspree recipient verification link. This authorises the service to forward requests to that receiver; no password should be shared in chat or committed.
 4. Send a second marked test and inspect receipt at info@qiris.in/bmdk@qiris.in. Confirm name, email, optional phone, item, event, request time, notice version and consent declaration.
 5. Set formActivated=true only after activation and receipt are verified, rebuild, commit and publish. Test the live form once with owner-controlled details and remove the test messages afterwards.
 
@@ -14,7 +14,7 @@ A successful service response is not proof of mailbox delivery, download complet
 
 Name/email are required by this particular request flow; phone is optional. There is no marketing checkbox because no marketing is requested or authorised. Do not add these contacts to a campaign, WhatsApp, sales-calling or unrelated list. Adult requestors use their own details; no verified parental-consent service is implemented.
 
-FormSubmit.co's documentation states a 30-day submission archive. Its short public privacy terms do not provide a complete hosting-country/subprocessor inventory or an independently reviewed processor contract. QIRIS must obtain and review any necessary processing assurances before claiming formal DPDP compliance or expanding collection. Cross-border processing cannot be described as Indian-only.
+Formspree's free plan permits 50 submissions per month and displays the last 30 days in its dashboard. Monitor quota and delivery; reaching the quota can stop gated downloads. Dashboard visibility is not a guarantee of permanent erasure. Its privacy policy describes US and other international processing. QIRIS must review its processor arrangements and enforce its retention procedure before claiming legal compliance.
 
 The GoDaddy business mailbox is the working record store. Assign a restricted-access Download requests folder/rule if supported. Enforce the 30-day retention target by an available mailbox retention rule or an accountable periodic deletion procedure. Do not claim automated deletion if no rule is configured. Keep only specific documented legal/security exceptions and handle provider deletion requests when appropriate. No copies in public GitHub issues, commits, Actions logs, spreadsheets shared by link, analytics tools or unapproved backups.
 
@@ -31,7 +31,7 @@ Contain unauthorised access or disclosure, restrict the affected processor/mailb
 - MeitY DPDP Rules: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa?pageTitle=Digital-Personal-Data-Protection-Rules-2025686cadad39.pdf
 - GitHub Pages limits and permitted use: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 - GitHub release assets: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
-- FormSubmit AJAX, archive and activation: https://formsubmit.co/documentation and https://formsubmit.co/help
-- FormSubmit privacy terms: https://formsubmit.co/privacy.pdf
+- Formspree integration and account limits: https://help.formspree.io/
+- Formspree privacy terms: https://formspree.io/legal/privacy-policy/
 
 This site distributes a free local research preview and contains no purchase or commercial SaaS transaction flow. Reassess hosting terms before adding commerce or a hosted paid service.
