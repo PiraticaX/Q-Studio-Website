@@ -6,3 +6,5 @@ artifacts/
 *.exe
 *.gguf
 __pycache__/
+
+node_modules
