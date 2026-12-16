@@ -1,0 +1,8 @@
+release-assets/
+node_modules/
+artifacts/
+.env*
+*.dmg
+*.exe
+*.gguf
+__pycache__/
