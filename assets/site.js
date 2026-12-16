@@ -1,5 +1,5 @@
-const config = await fetch(new URL('../data/config.json', import.meta.url)).then(r=>{if(!r.ok)throw Error('Configuration unavailable');return r.json();});
-const projects = await fetch(new URL('../data/projects.json', import.meta.url)).then(r=>{if(!r.ok)throw Error('Project catalogue unavailable');return r.json();});
+const config = await fetch(new URL('../data/config.json', import.meta.url),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Configuration unavailable');return r.json();});
+const projects = await fetch(new URL('../data/projects.json', import.meta.url),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Project catalogue unavailable');return r.json();});
 const assets = [...config.assets, ...projects.map(p=>({...p,title:p.title,preview:false}))];
 const byId = new Map(assets.map(asset=>[asset.id,asset]));
 const dialog=document.querySelector('#download-dialog'), form=document.querySelector('#download-form');

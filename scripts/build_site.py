@@ -1,5 +1,5 @@
 from pathlib import Path
-import html,json,shutil,re,posixpath
+import html,json,shutil,re,posixpath,hashlib
 R=Path(__file__).resolve().parents[1]
 E=lambda s:html.escape(str(s),quote=True)
 c=json.loads((R/'data/config.json').read_text());projects=json.loads((R/'data/projects.json').read_text())
@@ -52,6 +52,9 @@ for path,(title,body) in pages.items():
   relative=posixpath.relpath(clean or '/',path)
   if clean.endswith('/'):relative+='/'
   return m.group(1)+'="'+relative+(sep+fragment if sep else '')+'"'
+ for asset in ['site.js','site.css']:
+  digest=hashlib.sha256((R/'assets'/asset).read_bytes()).hexdigest()[:12]
+  page=page.replace('/assets/'+asset+'"','/assets/'+asset+'?v='+digest+'"')
  page=re.sub(r'(href|src)="(/[^"\n]*)"',local_link,page)
  (folder/'index.html').write_text(page)
 (R/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found · QIRIS</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap page-head"><h1>That experiment is elsewhere.</h1><p>We could not find this page.</p><a class="btn" href="/">Return to Q-Studio</a></main></html>')

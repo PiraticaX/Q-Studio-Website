@@ -17,7 +17,7 @@ class SiteTests(unittest.TestCase):
    h=Links();h.feed(path.read_text())
    for url in h.urls:
     if url.startswith(('https:','http:','mailto:','#')):continue
-    file=(R/url.lstrip('/') if url.startswith('/') else path.parent/url.split('#')[0]).resolve()
+    file=(R/url.lstrip('/') if url.startswith('/') else path.parent/url.split('#')[0].split('?')[0]).resolve()
     self.assertTrue(file.exists(),(path,url))
  def test_no_hidden_marketing_or_personal_storage(self):
   js=(R/'assets/site.js').read_text();self.assertNotIn('localStorage.',js);self.assertNotIn('sessionStorage.',js)

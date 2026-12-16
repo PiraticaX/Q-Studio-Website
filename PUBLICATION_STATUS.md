@@ -42,3 +42,9 @@ The notification form records a download request, not a completed download or in
 - Repaired the Pages artifact visibility race; publishing run 49828610543 succeeded.
 - HTTPS readiness workflow checks twice per hour and enables enforcement only once GitHub provisions a certificate. It also requests provisioning once GitHub reports valid DNS. GitHub currently still reports the old non-Pages DNS result despite both authoritative nameservers and Google DNS returning the correct CNAME.
 - Formspree free quota is 50 submissions per month; monitor quota and delivery before promoting the public launch. No visitor autoresponder or marketing integration is configured.
+
+## Secure fallback end-to-end tests
+
+During the owner-approved custom-domain reset, all three real browser flows at https://piraticax.github.io/Q-Studio-Website/ passed with ordinary certificate validation: Mac, Windows and Bell coherence project. Each received a real Formspree ok acknowledgement, started the selected download, saved the complete file and matched its published byte count and SHA-256. There were no browser JavaScript errors. The Mac and Windows notification messages were opened in the QIRIS mailbox and their item, filename, event and consent fields confirmed. These results do not yet establish custom-domain certificate success.
+
+The repeatable live test is tests/live_downloads.cjs, guarded by explicit QSTUDIO_SEND_OWNER_TESTS=1. It sends owner-only notifications, consumes provider quota and downloads approximately 617 MB. Never enable it in routine CI or substitute real visitor data.
