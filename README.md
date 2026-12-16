@@ -33,3 +33,5 @@ The 1.1.1 packages are unsigned public previews. Mac notarisation and native Win
 ## Rights
 
 QIRIS branding and website design remain QIRIS Private Limited's property. The original sample-project permission is included in each archive. Third-party software and model licences remain separate. No visitor data belongs in this public repository.
+
+The generated pages use relative links so the standard GitHub Pages URL remains usable during custom-domain DNS recovery. HTTPS certificate validation is never disabled by the qualification tests.

@@ -28,10 +28,16 @@ Contain unauthorised access or disclosure, restrict the affected processor/mailb
 
 ## Official references reviewed 16 December 2026
 
-- MeitY DPDP Rules: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa?pageTitle=Digital-Personal-Data-Protection-Rules-2025686cadad39.pdf
+- MeitY DPDP Rules: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
 - GitHub Pages limits and permitted use: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 - GitHub release assets: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
 - Formspree integration and account limits: https://help.formspree.io/
 - Formspree privacy terms: https://formspree.io/legal/privacy-policy/
 
 This site distributes a free local research preview and contains no purchase or commercial SaaS transaction flow. Reassess hosting terms before adding commerce or a hosted paid service.
+
+## Security and legal qualification limits
+
+TLS certificates authenticate the domain and encrypt transport; they do not certify DPDP compliance. The public notice makes no such claim. DPDP commencement is phased; review the operative provisions and processor contracts with qualified counsel. Assign a named operational privacy owner, verify the business contact details, enable strong authentication on GitHub/Formspree/mailbox accounts and enforce the actual retention procedure before claiming completion. No account MFA or mailbox deletion rule was silently configured by this website change.
+
+GitHub Pages controls response headers and TLS configuration. The site supplies a restrictive meta CSP but cannot claim custom frame-ancestors, HSTS or Permissions-Policy response headers that the hosting platform does not expose for configuration. Submission is refused in frames and on production HTTP pages; this does not replace a server-side frame-ancestors policy. The Formspree endpoint is public by design; its enabled spam filtering and quota must be monitored. Client validation is not a server-side access-control boundary.

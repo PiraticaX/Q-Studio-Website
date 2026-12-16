@@ -30,6 +30,18 @@ try{
   assert.equal(request.item_id,item.id);assert.equal(request.phone,'Not provided');
  }
  assert.equal(downloads,3);
+
+ // Production HTTP must not transmit details, even when the provider is activated.
+ request=null;
+ await page.route('http://download-qualification.test/**',async route=>{await route.fulfill({response:await route.fetch({url:base+new URL(route.request().url()).pathname})});});
+ await page.goto('http://download-qualification.test/downloads/');await page.getByRole('button',{name:'Get macOS download'}).click();
+ await dialog.getByLabel('Name',{exact:true}).fill('Test Researcher');await dialog.getByLabel('Email address',{exact:true}).fill('test@example.com');await dialog.getByLabel(/I am 18/).check();await dialog.getByLabel(/I agree/).check();
+ await dialog.getByRole('button',{name:'Continue to download'}).click();await dialog.getByText(/Please open https/).waitFor();assert.equal(request,null);assert.equal(downloads,3);
+ // An embedded form must refuse submission without sending personal information.
+ const framePage=await browser.newPage();framePage.on('pageerror',e=>errors.push(e.message));await framePage.route('https://formspree.io/f/**',async route=>{request=route.request().postDataJSON();await route.abort();});await framePage.setContent(`<iframe title="Framed download" src="${base}/downloads/"></iframe>`);
+ const framed=framePage.frameLocator('iframe');await framed.getByRole('button',{name:'Get macOS download'}).click();
+ await framed.getByLabel('Name',{exact:true}).fill('Test Researcher');await framed.getByLabel('Email address',{exact:true}).fill('test@example.com');await framed.getByLabel(/I am 18/).check();await framed.getByLabel(/I agree/).check();
+ await framed.getByRole('button',{name:'Continue to download'}).click();await framed.getByText(/directly in your browser/).waitFor();assert.equal(request,null);assert.equal(downloads,3);await framePage.close();
  await page.setViewportSize({width:390,height:844});await page.goto(base);await page.screenshot({path:path.join(root,'artifacts/home-mobile.png'),fullPage:true});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await page.goto(base+'/projects/');await page.screenshot({path:path.join(root,'artifacts/projects-mobile.png'),fullPage:true});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  assert.deepEqual(errors,[]);console.log('PASS desktop/mobile layouts, 30-project search, privacy consent, activation gate, name/phone/email notification, browser download only after acknowledgement, failed submissions, no personal-data browser storage');

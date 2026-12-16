@@ -5,7 +5,7 @@ const byId = new Map(assets.map(asset=>[asset.id,asset]));
 const dialog=document.querySelector('#download-dialog'), form=document.querySelector('#download-form');
 let selected=null,busy=false,openedFrom=null;
 export function releaseUrl(asset){
- if(!asset || !/^[a-zA-Z0-9._-]+$/.test(asset.filename)) throw Error('Invalid download');
+ if(config.repository!=='PiraticaX/Q-Studio-Website' || !/^[a-zA-Z0-9._-]+$/.test(config.releaseTag) || !asset || !/^[a-zA-Z0-9._-]+$/.test(asset.filename)) throw Error('Invalid download');
  return `https://github.com/${config.repository}/releases/download/${encodeURIComponent(config.releaseTag)}/${encodeURIComponent(asset.filename)}`;
 }
 function reset(){form.reset();document.querySelector('#form-result').textContent='';document.querySelector('#form-result').classList.remove('error');document.querySelector('#download-success').dataset.visible='false';form.classList.remove('hidden');}
@@ -25,6 +25,7 @@ form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!selected)return;
  const result=document.querySelector('#form-result');result.classList.remove('error');result.textContent='';
  if(location.protocol!=='https:' && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)){result.textContent='Please open https://q-studio.qiris.in before submitting your details. Your details have not been sent.';result.classList.add('error');return;}
+ if(window.self!==window.top){result.textContent='Open q-studio.qiris.in directly in your browser before submitting your details.';result.classList.add('error');return;}
  const name=form.elements.name.value.trim().replace(/[\r\n]/g,' '), email=form.elements.email.value.trim();
  const phone=form.elements.phone.value.trim().replace(/[\s()-]/g,'');
  if(!name || name.length>100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length>254){result.textContent='Enter your name and a valid email address.';result.classList.add('error');return;}
@@ -34,7 +35,7 @@ form.addEventListener('submit',async e=>{
  if(form.elements.website.value)return;
  if(!config.formActivated){result.textContent='Download notifications are being activated. Please contact info@qiris.in or return shortly. Your details have not been submitted.';result.classList.add('error');return;}
  const endpoint=new URL(config.formEndpoint);
- if(endpoint.origin!=='https://formspree.io' || !/^\/f\/[a-zA-Z0-9]+$/.test(endpoint.pathname))throw Error('Unapproved form provider');
+ if(endpoint.origin!=='https://formspree.io' || !/^\/f\/[a-zA-Z0-9]+$/.test(endpoint.pathname)){result.textContent='Download notifications are temporarily unavailable. Please contact info@qiris.in.';result.classList.add('error');return;}
  busy=true;const submit=form.querySelector('[type=submit]');submit.disabled=true;submit.textContent='Recording your request…';
  try{
   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},credentials:'omit',referrerPolicy:'strict-origin',signal:AbortSignal.timeout(25000),body:JSON.stringify({
