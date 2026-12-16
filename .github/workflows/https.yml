@@ -1,0 +1,28 @@
+name: Enforce provisioned HTTPS
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: read
+  pages: write
+jobs:
+  https:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce HTTPS after certificate issuance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          status=$(gh api "repos/$REPOSITORY/pages")
+          test "$(jq -r .cname <<< "$status")" = q-studio.qiris.in
+          if jq -e '.https_enforced == true' <<< "$status" >/dev/null; then
+            echo 'HTTPS is already enforced.'
+          elif jq -e '.https_certificate != null' <<< "$status" >/dev/null; then
+            gh api --method PUT "repos/$REPOSITORY/pages" -F https_enforced=true
+            gh api "repos/$REPOSITORY/pages" --jq '{cname,https_enforced}'
+          else
+            echo 'Waiting for GitHub to issue the custom-domain certificate; no security checks bypassed.'
+          fi
