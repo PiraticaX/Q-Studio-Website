@@ -21,6 +21,15 @@ try{
  assert.equal(await page.evaluate(()=>localStorage.length),0);assert.equal(await page.evaluate(()=>sessionStorage.length),0);assert.ok(!page.url().includes('test@example.com'));
  await page.goto(base+'/downloads/');await page.getByRole('button',{name:'Get Windows download'}).click();await dialog.getByLabel('Name',{exact:true}).fill('Test Researcher');await dialog.getByLabel('Email address',{exact:true}).fill('test@example.com');await dialog.getByLabel(/I am 18/).check();await dialog.getByLabel(/I agree/).check();
  await page.route('https://formspree.io/f/**',async route=>{await route.fulfill({status:503,json:{ok:false}});});await dialog.getByRole('button',{name:'Continue to download'}).click();await dialog.getByText(/notification could not be confirmed/).waitFor();assert.equal(downloads,1);
+
+ await page.route('https://formspree.io/f/**',async route=>{request=route.request().postDataJSON();await route.fulfill({json:{ok:true}});});
+ for (const item of [{path:'/downloads/',button:'Get Windows download',id:'windows'}, {path:'/projects/',button:'Get project ZIP',id:'bell-coherence'}]) {
+  await page.goto(base+item.path);await page.getByRole('button',{name:item.button,exact:true}).first().click();
+  await dialog.getByLabel('Name',{exact:true}).fill('Test Researcher');await dialog.getByLabel('Email address',{exact:true}).fill('test@example.com');await dialog.getByLabel(/I am 18/).check();await dialog.getByLabel(/I agree/).check();
+  await dialog.getByRole('button',{name:'Continue to download'}).click();await page.waitForFunction(()=>document.querySelector('#download-success').dataset.visible==='true');
+  assert.equal(request.item_id,item.id);assert.equal(request.phone,'Not provided');
+ }
+ assert.equal(downloads,3);
  await page.setViewportSize({width:390,height:844});await page.goto(base);await page.screenshot({path:path.join(root,'artifacts/home-mobile.png'),fullPage:true});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await page.goto(base+'/projects/');await page.screenshot({path:path.join(root,'artifacts/projects-mobile.png'),fullPage:true});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  assert.deepEqual(errors,[]);console.log('PASS desktop/mobile layouts, 30-project search, privacy consent, activation gate, name/phone/email notification, browser download only after acknowledgement, failed submissions, no personal-data browser storage');

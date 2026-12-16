@@ -24,5 +24,9 @@ jobs:
             gh api --method PUT "repos/$REPOSITORY/pages" -F https_enforced=true
             gh api "repos/$REPOSITORY/pages" --jq '{cname,https_enforced}'
           else
+            health=$(gh api "repos/$REPOSITORY/pages/health")
+            if jq -e '.domain.is_valid == true' <<< "$health" >/dev/null; then
+              gh api --method PUT "repos/$REPOSITORY/pages" -f cname=q-studio.qiris.in
+            fi
             echo 'Waiting for GitHub to issue the custom-domain certificate; no security checks bypassed.'
           fi
