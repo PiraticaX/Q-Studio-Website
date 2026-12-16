@@ -22,6 +22,7 @@ class SiteTests(unittest.TestCase):
  def test_no_hidden_marketing_or_personal_storage(self):
   js=(R/'assets/site.js').read_text();self.assertNotIn('localStorage.',js);self.assertNotIn('sessionStorage.',js)
   self.assertIn("response.ok",js);self.assertIn('window.location.assign(url)',js);self.assertIn('config.formActivated',js)
+  self.assertIn("location.protocol!=='https:'",js)
   for p in [R/'index.html',R/'downloads/index.html',R/'projects/index.html']:
    t=p.read_text();self.assertIn('name="phone"',t);self.assertIn('Phone number <small>optional',t);self.assertNotIn('name="phone" required',t);self.assertNotIn('type="checkbox" checked',t)
  def test_publishing_is_static_and_aws_free(self):

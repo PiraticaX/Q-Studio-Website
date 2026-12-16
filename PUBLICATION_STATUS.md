@@ -25,3 +25,10 @@
 4. Confirm the operator privacy/grievance details and enforce the documented retention procedure. Technical controls do not establish legal compliance by themselves.
 
 The notification form records a download request, not a completed download or installation. No visitor contact details are stored in this repository or browser storage.
+
+## Follow-up qualification
+
+- Downloaded both complete published installers and bell-coherence.qstudio.zip from GitHub Releases. Their byte counts and SHA-256 hashes match SHA256SUMS.json. ZIP integrity passed. This verifies artifact delivery, not the still-disabled notification-gated browser flow.
+- Public Google DNS resolves the subdomain CNAME to piraticax.github.io and all four GitHub Pages addresses. GitHub's domain check still reports the prior non-Pages destination; removing and reattaching the custom domain did not clear that result. Certificate issuance remains pending; HTTPS enforcement was attempted and rejected by GitHub because no certificate exists.
+- Standard form, AJAX and Safari owner-only notification tests did not produce an acknowledged submission. FormSubmit activation and delivery remain unverified. A replacement service requires the owner's account/terms acceptance; no replacement has been enabled.
+- Added a production HTTPS-only submission guard, independent of provider activation. No contact details are sent by the site on plain HTTP.

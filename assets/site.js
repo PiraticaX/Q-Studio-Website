@@ -24,6 +24,7 @@ dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!selected)return;
  const result=document.querySelector('#form-result');result.classList.remove('error');result.textContent='';
+ if(location.protocol!=='https:' && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)){result.textContent='Please open https://q-studio.qiris.in before submitting your details. Your details have not been sent.';result.classList.add('error');return;}
  const name=form.elements.name.value.trim().replace(/[\r\n]/g,' '), email=form.elements.email.value.trim();
  const phone=form.elements.phone.value.trim().replace(/[\s()-]/g,'');
  if(!name || name.length>100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length>254){result.textContent='Enter your name and a valid email address.';result.classList.add('error');return;}
