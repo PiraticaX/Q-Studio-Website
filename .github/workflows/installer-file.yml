@@ -1,0 +1,29 @@
+name: Mirror qualified Windows 1.1.2 installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and publish immutable qualified file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          file=Q-Studio-1.1.2-windows-x64-setup.exe
+          curl --fail --location --retry 3 "https://github.com/PiraticaX/Q-Studio/releases/download/desktop-v1.1.2/$file" --output "$file"
+          echo "6ab4985f8b2275eb52f54ab23841a1f35a2f43513f7c5a6159d35ec441cc20c2  $file" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          cat > notes.md <<'NOTES'
+          Q-Studio Desktop 1.1.2 — unsigned Windows x64 preview.
+
+          Native installation, simulation, export, restart and data-preserving uninstall passed. Browser installer downloads passed. Qualification: https://github.com/PiraticaX/Q-Studio/actions/runs/50614541482
+
+          Fixes include sealed Mac bundles, bytecode-immutable experiment workers and duplicate runtime resource handling. The Mac public download remains withheld until Developer ID signing and Apple notarization are available; its repaired internal candidate is not Gatekeeper-approved.
+
+          This Windows preview is unsigned. No Authenticode trust, SmartScreen reputation or universal error-free guarantee is claimed. The documented Visual C++ runtime prerequisite applies.
+          NOTES
+          gh release create desktop-v1.1.2 --repo "$REPOSITORY" --prerelease --title 'Q-Studio Desktop 1.1.2 — Windows preview' --notes-file notes.md "$file" SHA256SUMS.txt
