@@ -15,12 +15,13 @@
       "platform": "macOS",
       "architecture": "Apple Silicon",
       "minimumOS": "macOS 13 or later",
-      "filename": "Q-Studio-1.1.1-arm64.dmg",
+      "filename": "Q-Studio-1.1.2-arm64-internal.dmg",
       "preview": true,
-      "bytes": 227813777,
-      "sha256": "338df737c4dbb8d876cb7dc2f5c189cf55f5a43fb9f8915c1c2a0b715607ac69",
-      "available": false,
-      "unavailableReason": "The previous Mac installer failed signature verification and has been withdrawn from this download flow. A repaired, signed and notarized public release is pending. Please contact info@qiris.in."
+      "bytes": 304743429,
+      "sha256": "eb6ce5ee0a25b8729851a4242ca2da7ee9e0656401b9a89472998952beb8b5a5",
+      "available": true,
+      "version": "1.1.2",
+      "releaseTag": "desktop-v1.1.2"
     },
     {
       "id": "windows",

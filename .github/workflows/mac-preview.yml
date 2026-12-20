@@ -1,0 +1,20 @@
+name: Publish qualified Mac preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror tested Mac disk image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          file=Q-Studio-1.1.2-arm64-internal.dmg
+          curl --fail --location --retry 3 "https://github.com/PiraticaX/Q-Studio/releases/download/desktop-v1.1.2-mac-internal/$file" --output "$file"
+          echo "eb6ce5ee0a25b8729851a4242ca2da7ee9e0656401b9a89472998952beb8b5a5  $file" | sha256sum --check
+          gh release upload desktop-v1.1.2 --repo "$REPOSITORY" "$file"
+          gh release edit desktop-v1.1.2 --repo "$REPOSITORY" --title 'Q-Studio Desktop 1.1.2 — Mac and Windows previews' --notes 'Native Mac and Windows installation, simulation, export and restart qualification passed: https://github.com/PiraticaX/Q-Studio/actions/runs/50614541482 . Installers are unsigned public previews; the Mac app is ad-hoc signed and not notarized. Manual approval may be required. Installation instructions: https://q-studio.qiris.in/docs/#install . The Mac filename retains internal to preserve the exact qualified artifact; it is now offered as a public preview with the owner’s approval.'

@@ -28,8 +28,8 @@ class SiteTests(unittest.TestCase):
  def test_publishing_is_static_and_aws_free(self):
   workflow=(R/'.github/workflows/pages.yml').read_text();self.assertIn('actions/deploy-pages',workflow);self.assertNotIn('AWS_',workflow)
   config=json.loads((R/'data/config.json').read_text());self.assertEqual(config['contact'],'info@qiris.in');self.assertEqual(config['formEndpoint'],'https://formspree.io/f/mljnllll')
- def test_invalid_mac_is_withheld(self):
-  mac=next(a for a in json.loads((R/'data/config.json').read_text())['assets'] if a['id']=='mac');self.assertIs(mac['available'],False);self.assertIn('withdrawn',mac['unavailableReason'])
+ def test_repaired_mac_preview_metadata(self):
+  mac=next(a for a in json.loads((R/'data/config.json').read_text())['assets'] if a['id']=='mac');self.assertIs(mac['available'],True);self.assertEqual(mac['version'],'1.1.2');self.assertEqual(mac['sha256'],'eb6ce5ee0a25b8729851a4242ca2da7ee9e0656401b9a89472998952beb8b5a5')
  def test_preview_limits_are_visible(self):
-  t=(R/'downloads/index.html').read_text();self.assertIn('Unsigned',t);self.assertIn('Temporarily unavailable',t);self.assertIn('passed native qualification',t)
+  t=(R/'downloads/index.html').read_text();self.assertIn('Unsigned',t);self.assertIn('Not notarised',t);self.assertIn('passed native qualification',t)
 if __name__=='__main__':unittest.main()
