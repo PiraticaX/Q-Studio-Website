@@ -1,3 +1,5 @@
+> Resolved: GitHub has issued an approved certificate for q-studio.qiris.in and HTTPS enforcement is enabled. This historical support draft was not submitted. Certificate expiry reported by GitHub: 2027-03-17.
+
 # GitHub Pages custom-domain certificate provisioning request
 
 Repository: https://github.com/PiraticaX/Q-Studio-Website

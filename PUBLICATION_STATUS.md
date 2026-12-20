@@ -56,3 +56,13 @@ The owner explicitly approved up to 20 minutes of interruption. The GitHub Pages
 Both app and project live fallback flows passed with certificate validation enabled, full file hashing and actual mailbox receipt verified for all three notifications. HTTP and iframe submission guards, strict provider/release origins, no contact-data browser storage, cache-versioned assets and the privacy/terms pages passed tests. The deployment actions are pinned to immutable official commits and build/deploy permissions are separated.
 
 DPDP-related technical notices and rights/grievance procedures were improved. This does not establish independently reviewed legal compliance. The operator still needs verified public privacy contact details, enforced retention procedures and account-access controls. No legal or security certification is invented.
+
+## Installer repair and HTTPS resolution
+
+HTTPS now validates normally for q-studio.qiris.in; GitHub reports the certificate approved and HTTPS enforced (certificate expiry 2027-03-17). The historical support draft was not submitted.
+
+Windows 1.1.2 is published as an unsigned preview, mirrored from the successful native qualification run 50614541482. The complete live notification-gated Windows download matched its expected 303660644 bytes and SHA-256 6ab4985f8b2275eb52f54ab23841a1f35a2f43513f7c5a6159d35ec441cc20c2 over ordinary validated HTTPS. A Formspree acknowledgement was received; new mailbox receipt has not been independently checked in this installer-repair session.
+
+The invalid Mac 1.1.1 download is withheld. Two source defects were repaired: incomplete app sealing and isolated Python workers mutating signed resources through bytecode writes. Native Mac simulation/export/restart qualification passed with strict signature verification afterwards. The repaired Mac 1.1.2 artifact remains an internal draft: no Apple Developer account, Developer ID signing or notarization is available, so normal public Gatekeeper trust is still blocked. Public packaging fails closed without the required signing credentials. No quarantine or Gatekeeper bypass is used.
+
+The Bell coherence project also passed a complete live notification-gated download with matching size and SHA-256 on the custom HTTPS domain. The live test now waits for page network initialization and supports selecting one item to avoid repeated owner notifications.
