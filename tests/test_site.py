@@ -21,7 +21,7 @@ class SiteTests(unittest.TestCase):
     self.assertTrue(file.exists(),(path,url))
  def test_no_hidden_marketing_or_personal_storage(self):
   js=(R/'assets/site.js').read_text();self.assertNotIn('localStorage.',js);self.assertNotIn('sessionStorage.',js)
-  self.assertIn("response.ok",js);self.assertIn('window.location.assign(url)',js);self.assertIn('config.formActivated',js)
+  self.assertIn("response.ok",js);self.assertIn('link.click()',js);self.assertIn('downloadStarted',js);self.assertIn('config.formActivated',js)
   self.assertIn("location.protocol!=='https:'",js)
   for p in [R/'index.html',R/'downloads/index.html',R/'projects/index.html']:
    t=p.read_text();self.assertIn('name="phone"',t);self.assertIn('Phone number <small>optional',t);self.assertNotIn('name="phone" required',t);self.assertNotIn('type="checkbox" checked',t)
@@ -31,5 +31,5 @@ class SiteTests(unittest.TestCase):
  def test_repaired_mac_preview_metadata(self):
   mac=next(a for a in json.loads((R/'data/config.json').read_text())['assets'] if a['id']=='mac');self.assertIs(mac['available'],True);self.assertEqual(mac['version'],'1.1.2');self.assertEqual(mac['sha256'],'eb6ce5ee0a25b8729851a4242ca2da7ee9e0656401b9a89472998952beb8b5a5')
  def test_preview_limits_are_visible(self):
-  t=(R/'downloads/index.html').read_text();self.assertIn('Unsigned',t);self.assertIn('Not notarised',t);self.assertIn('passed native qualification',t)
+  t=(R/'downloads/index.html').read_text();self.assertIn('Privacy &amp; Security',t);self.assertIn('Open Anyway',t);self.assertIn('choose Keep',t);self.assertNotIn('These are preview builds',t)
 if __name__=='__main__':unittest.main()

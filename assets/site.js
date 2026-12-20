@@ -3,13 +3,13 @@ const projects = await fetch(new URL('../data/projects.json', import.meta.url),{
 const assets = [...config.assets, ...projects.map(p=>({...p,title:p.title,preview:false}))];
 const byId = new Map(assets.map(asset=>[asset.id,asset]));
 const dialog=document.querySelector('#download-dialog'), form=document.querySelector('#download-form');
-let selected=null,busy=false,openedFrom=null;
+let selected=null,busy=false,downloadStarted=false,openedFrom=null;
 export function releaseUrl(asset){
  const tag=asset?.releaseTag||config.releaseTag;
  if(config.repository!=='PiraticaX/Q-Studio-Website' || !/^[a-zA-Z0-9._-]+$/.test(tag) || !asset || !/^[a-zA-Z0-9._-]+$/.test(asset.filename)) throw Error('Invalid download');
  return `https://github.com/${config.repository}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(asset.filename)}`;
 }
-function reset(){form.reset();document.querySelector('#form-result').textContent='';document.querySelector('#form-result').classList.remove('error');document.querySelector('#download-success').dataset.visible='false';form.classList.remove('hidden');}
+function reset(){form.reset();downloadStarted=false;document.querySelector('#form-result').textContent='';document.querySelector('#form-result').classList.remove('error');document.querySelector('#download-success').dataset.visible='false';form.classList.remove('hidden');}
 function openDownload(id,button){
  const asset=byId.get(id);if(!asset)return;selected=asset;openedFrom=button;reset();
  document.querySelector('#download-title').textContent=`Get ${asset.title}`;
@@ -49,9 +49,10 @@ form.addEventListener('submit',async e=>{
   if(!response.ok || data.ok!==true)throw Error('The download notification could not be confirmed. Please try again or contact info@qiris.in.');
   const url=releaseUrl(selected);form.classList.add('hidden');const success=document.querySelector('#download-success');success.dataset.visible='true';
   const link=document.querySelector('#download-link');link.href=url;link.textContent=`Download ${selected.title}`;
-  result.textContent='Your request was accepted. The download is starting. If it does not start, use the button below.';
+  result.textContent='Your request was accepted. The download is starting.';
   // Only clear PII after acknowledgement; never persist it in browser storage or URLs.
-  form.reset();window.location.assign(url);
+  form.reset();
+  if(!downloadStarted){downloadStarted=true;link.click();}
  }catch(error){result.textContent=error.name==='TimeoutError'?'We could not confirm the request in time. Please retry. No download has been started.':error.message;result.classList.add('error');}
  finally{busy=false;submit.disabled=false;submit.textContent='Continue to download';}
 });
