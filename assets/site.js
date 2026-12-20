@@ -14,6 +14,7 @@ function openDownload(id,button){
  document.querySelector('#download-title').textContent=`Get ${asset.title}`;
  document.querySelector('#download-item').textContent=`${asset.filename} · ${asset.preview?'Unsigned public preview':asset.version||config.version}`;
  document.querySelector('#preview-note').classList.toggle('hidden',!asset.preview);
+ if(asset.available===false){form.classList.add('hidden');document.querySelector('#form-result').textContent=asset.unavailableReason||'This download is temporarily unavailable.';dialog.showModal();return;}
  dialog.showModal();document.querySelector('#visitor-name').focus();
 }
 document.addEventListener('click',e=>{

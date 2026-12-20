@@ -18,7 +18,9 @@
       "filename": "Q-Studio-1.1.1-arm64.dmg",
       "preview": true,
       "bytes": 227813777,
-      "sha256": "338df737c4dbb8d876cb7dc2f5c189cf55f5a43fb9f8915c1c2a0b715607ac69"
+      "sha256": "338df737c4dbb8d876cb7dc2f5c189cf55f5a43fb9f8915c1c2a0b715607ac69",
+      "available": false,
+      "unavailableReason": "The previous Mac installer failed signature verification and has been withdrawn from this download flow. A repaired, signed and notarized public release is pending. Please contact info@qiris.in."
     },
     {
       "id": "windows",
