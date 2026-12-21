@@ -29,7 +29,7 @@ class SiteTests(unittest.TestCase):
   workflow=(R/'.github/workflows/pages.yml').read_text();self.assertIn('actions/deploy-pages',workflow);self.assertNotIn('AWS_',workflow)
   config=json.loads((R/'data/config.json').read_text());self.assertEqual(config['contact'],'info@qiris.in');self.assertEqual(config['formEndpoint'],'https://formspree.io/f/mljnllll')
  def test_standalone_mac_metadata(self):
-  mac=next(a for a in json.loads((R/'data/config.json').read_text())['assets'] if a['id']=='mac');self.assertIs(mac['available'],True);self.assertEqual(mac['version'],'1.2.0');self.assertEqual(mac['sha256'],'2cfa1f8320885bd681f6f900a65da8e3c652f08a90d3b4798fca0d915bcb105a')
+  mac=next(a for a in json.loads((R/'data/config.json').read_text())['assets'] if a['id']=='mac');self.assertIs(mac['available'],True);self.assertEqual(mac['version'],'1.2.0');self.assertEqual(mac['sha256'],'8845c32801254c3d078835049d689451131bdd1402d5f89afe8fcbf4bd697aac')
  def test_preview_limits_are_visible(self):
   t=(R/'downloads/index.html').read_text();self.assertIn('Privacy &amp; Security',t);self.assertIn('Open Anyway',t);self.assertIn('choose Keep',t);self.assertNotIn('These are preview builds',t)
 if __name__=='__main__':unittest.main()

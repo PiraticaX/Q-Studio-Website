@@ -18,7 +18,7 @@
       "filename": "Q-Studio-1.2.0-arm64-internal.dmg",
       "preview": true,
       "bytes": 275416300,
-      "sha256": "2cfa1f8320885bd681f6f900a65da8e3c652f08a90d3b4798fca0d915bcb105a",
+      "sha256": "8845c32801254c3d078835049d689451131bdd1402d5f89afe8fcbf4bd697aac",
       "available": true,
       "version": "1.2.0",
       "releaseTag": "desktop-v1.2.0-projects-fix-site"
@@ -32,7 +32,7 @@
       "filename": "Q-Studio-1.2.0-windows-x64-setup.exe",
       "preview": true,
       "bytes": 258929020,
-      "sha256": "7b97a56e183d4239f8f0f34c0be9468f534de55b77e64f7d70eeca7f78983cda",
+      "sha256": "38a8808e2b061d29386b946f5a3a61fe16c14863aa4d55e030af3ff10676bfa0",
       "version": "1.2.0",
       "releaseTag": "desktop-v1.2.0-projects-fix-site"
     },
