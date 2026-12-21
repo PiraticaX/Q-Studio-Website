@@ -15,10 +15,10 @@ jobs:
           set -euo pipefail
           mac=Q-Studio-1.2.0-arm64-internal.dmg
           win=Q-Studio-1.2.0-windows-x64-setup.exe
-          curl --fail --location --retry 3 "https://github.com/PiraticaX/Q-Studio/releases/download/desktop-v1.2.0-mac-internal/$mac" --output "$mac"
-          curl --fail --location --retry 3 "https://github.com/PiraticaX/Q-Studio/releases/download/desktop-v1.2.0/$win" --output "$win"
-          printf '%s  %s\n' '2cfa1f8320885bd681f6f900a65da8e3c652f08a90d3b4798fca0d915bcb105a' "$mac" > SHA256SUMS.txt
-          printf '%s  %s\n' '7b97a56e183d4239f8f0f34c0be9468f534de55b77e64f7d70eeca7f78983cda' "$win" >> SHA256SUMS.txt
+          curl --fail --location --retry 3 "https://github.com/PiraticaX/Q-Studio/releases/download/desktop-v1.2.0-projects-fix/$mac" --output "$mac"
+          curl --fail --location --retry 3 "https://github.com/PiraticaX/Q-Studio/releases/download/desktop-v1.2.0-projects-fix/$win" --output "$win"
+          printf '%s  %s\n' '8845c32801254c3d078835049d689451131bdd1402d5f89afe8fcbf4bd697aac' "$mac" > SHA256SUMS.txt
+          printf '%s  %s\n' '38a8808e2b061d29386b946f5a3a61fe16c14863aa4d55e030af3ff10676bfa0' "$win" >> SHA256SUMS.txt
           sha256sum --check SHA256SUMS.txt
           cat > notes.md <<'NOTES'
           Q-Studio Desktop 1.2.0 — standalone Mac and Windows installers.
@@ -29,4 +29,4 @@ jobs:
 
           The Windows artifact is unsigned; Authenticode trust and SmartScreen reputation are not claimed.
           NOTES
-          gh release create desktop-v1.2.0-site --repo "$REPOSITORY" --prerelease --title 'Q-Studio Desktop 1.2.0 — standalone installers' --notes-file notes.md "$mac" "$win" SHA256SUMS.txt
+          gh release create desktop-v1.2.0-projects-fix-site --repo "$REPOSITORY" --prerelease --title 'Q-Studio Desktop 1.2.0 — Projects fix installers' --notes-file notes.md "$mac" "$win" SHA256SUMS.txt

@@ -21,7 +21,7 @@
       "sha256": "2cfa1f8320885bd681f6f900a65da8e3c652f08a90d3b4798fca0d915bcb105a",
       "available": true,
       "version": "1.2.0",
-      "releaseTag": "desktop-v1.2.0-site"
+      "releaseTag": "desktop-v1.2.0-projects-fix-site"
     },
     {
       "id": "windows",
@@ -34,7 +34,7 @@
       "bytes": 258929020,
       "sha256": "7b97a56e183d4239f8f0f34c0be9468f534de55b77e64f7d70eeca7f78983cda",
       "version": "1.2.0",
-      "releaseTag": "desktop-v1.2.0-site"
+      "releaseTag": "desktop-v1.2.0-projects-fix-site"
     },
     {
       "id": "all-projects",
