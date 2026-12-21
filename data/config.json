@@ -1,7 +1,7 @@
 {
-  "version": "1.1.1",
-  "channel": "Public preview",
-  "releaseTag": "desktop-v1.1.1",
+  "version": "1.2.0",
+  "channel": "Standalone release",
+  "releaseTag": "desktop-v1.2.0",
   "repository": "PiraticaX/Q-Studio-Website",
   "canonical": "https://q-studio.qiris.in",
   "contact": "info@qiris.in",
@@ -15,13 +15,13 @@
       "platform": "macOS",
       "architecture": "Apple Silicon",
       "minimumOS": "macOS 13 or later",
-      "filename": "Q-Studio-1.1.2-arm64-internal.dmg",
+      "filename": "Q-Studio-1.2.0-arm64-internal.dmg",
       "preview": true,
-      "bytes": 304743429,
-      "sha256": "eb6ce5ee0a25b8729851a4242ca2da7ee9e0656401b9a89472998952beb8b5a5",
+      "bytes": 275416300,
+      "sha256": "2cfa1f8320885bd681f6f900a65da8e3c652f08a90d3b4798fca0d915bcb105a",
       "available": true,
-      "version": "1.1.2",
-      "releaseTag": "desktop-v1.1.2"
+      "version": "1.2.0",
+      "releaseTag": "desktop-v1.2.0-mac-internal"
     },
     {
       "id": "windows",
@@ -29,12 +29,12 @@
       "platform": "Windows",
       "architecture": "x64",
       "minimumOS": "Windows 10 or later",
-      "filename": "Q-Studio-1.1.2-windows-x64-setup.exe",
+      "filename": "Q-Studio-1.2.0-windows-x64-setup.exe",
       "preview": true,
-      "bytes": 303660644,
-      "sha256": "6ab4985f8b2275eb52f54ab23841a1f35a2f43513f7c5a6159d35ec441cc20c2",
-      "version": "1.1.2",
-      "releaseTag": "desktop-v1.1.2"
+      "bytes": 258929020,
+      "sha256": "7b97a56e183d4239f8f0f34c0be9468f534de55b77e64f7d70eeca7f78983cda",
+      "version": "1.2.0",
+      "releaseTag": "desktop-v1.2.0"
     },
     {
       "id": "all-projects",
