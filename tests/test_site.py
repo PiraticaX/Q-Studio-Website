@@ -23,6 +23,7 @@ class SiteTests(unittest.TestCase):
   js=(R/'assets/site.js').read_text();self.assertNotIn('localStorage.',js);self.assertNotIn('sessionStorage.',js)
   self.assertIn("response.ok",js);self.assertIn('link.click()',js);self.assertIn('downloadStarted',js);self.assertIn('config.formActivated',js)
   self.assertIn("location.protocol!=='https:'",js)
+  self.assertIn("asset.filename.endsWith('.qstudio.zip')",js)
   for p in [R/'index.html',R/'downloads/index.html',R/'projects/index.html']:
    t=p.read_text();self.assertIn('name="phone"',t);self.assertIn('Phone number <small>optional',t);self.assertNotIn('name="phone" required',t);self.assertNotIn('type="checkbox" checked',t)
  def test_publishing_is_static_and_aws_free(self):

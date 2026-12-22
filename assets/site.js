@@ -5,6 +5,9 @@ const byId = new Map(assets.map(asset=>[asset.id,asset]));
 const dialog=document.querySelector('#download-dialog'), form=document.querySelector('#download-form');
 let selected=null,busy=false,downloadStarted=false,openedFrom=null;
 export function releaseUrl(asset){
+ if(asset?.downloadPath && /^\/[a-zA-Z0-9._~!$&'()*+,;=:@%\/-]+$/.test(asset.downloadPath)) return new URL(asset.downloadPath, config.canonical).toString();
+ if(asset?.filename && (asset.id==='all-projects' || asset.filename.endsWith('.qstudio.zip')))
+  return `${config.canonical}/release-assets/${encodeURIComponent(asset.filename)}`;
  const tag=asset?.releaseTag||config.releaseTag;
  if(!/^[a-zA-Z0-9._-]+\/[a-zA-Z0-9._-]+$/.test(config.repository) || !/^[a-zA-Z0-9._-]+$/.test(tag) || !asset || !/^[a-zA-Z0-9._-]+$/.test(asset.filename)) throw Error('Invalid download');
  return `https://github.com/${config.repository}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(asset.filename)}`;
