@@ -6,7 +6,7 @@ const dialog=document.querySelector('#download-dialog'), form=document.querySele
 let selected=null,busy=false,downloadStarted=false,openedFrom=null;
 export function releaseUrl(asset){
  const tag=asset?.releaseTag||config.releaseTag;
- if(config.repository!=='PiraticaX/Q-Studio-Website' || !/^[a-zA-Z0-9._-]+$/.test(tag) || !asset || !/^[a-zA-Z0-9._-]+$/.test(asset.filename)) throw Error('Invalid download');
+ if(!/^[a-zA-Z0-9._-]+\/[a-zA-Z0-9._-]+$/.test(config.repository) || !/^[a-zA-Z0-9._-]+$/.test(tag) || !asset || !/^[a-zA-Z0-9._-]+$/.test(asset.filename)) throw Error('Invalid download');
  return `https://github.com/${config.repository}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(asset.filename)}`;
 }
 function reset(){form.reset();downloadStarted=false;document.querySelector('#form-result').textContent='';document.querySelector('#form-result').classList.remove('error');document.querySelector('#download-success').dataset.visible='false';form.classList.remove('hidden');}
