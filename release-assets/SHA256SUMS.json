@@ -1,0 +1,167 @@
+[
+  {
+    "file": "bell-coherence.qstudio.zip",
+    "bytes": 4718,
+    "sha256": "260fcb87ccc2ea28de72c72ed7f64de33b6271a3649781c9c0464f4d680f15e8"
+  },
+  {
+    "file": "bernstein-vazirani.qstudio.zip",
+    "bytes": 3160,
+    "sha256": "226811e547cc95d5930f98bf195223da6469c5d74fa95f03d8286dfa2d5a5db6"
+  },
+  {
+    "file": "bit-flip-code.qstudio.zip",
+    "bytes": 5631,
+    "sha256": "25e6f637920efca2753daaa142371893e0cffc5cb21a66659f9cf7378e23ab4f"
+  },
+  {
+    "file": "chsh-correlations.qstudio.zip",
+    "bytes": 5904,
+    "sha256": "a4a2724ffcba6cd4e27b6bca173fc88e63d1577286347e3da276eccbc3d1a399"
+  },
+  {
+    "file": "cluster-state-wire.qstudio.zip",
+    "bytes": 3219,
+    "sha256": "409e95d71a84962434538694a20f6ef7f15dd7aaeee0d0caa526df215eaf4f52"
+  },
+  {
+    "file": "deutsch-jozsa-oracles.qstudio.zip",
+    "bytes": 3979,
+    "sha256": "9caa9123320c573ed546b4b30258502e1f66cbcd63e15e7d5d3c69ad7c663d06"
+  },
+  {
+    "file": "entanglement-swapping.qstudio.zip",
+    "bytes": 3188,
+    "sha256": "2c34418ff3337c4f5f37160501bedba05aa7c575f177d0be8854f4003d38c68a"
+  },
+  {
+    "file": "excitation-quantum-walk.qstudio.zip",
+    "bytes": 7064,
+    "sha256": "d4931e47776d52a780a4714b65bd85ba7f892856b0fa92a0596760a4b391ebfd"
+  },
+  {
+    "file": "ghz-parity.qstudio.zip",
+    "bytes": 4114,
+    "sha256": "7ee4ae8914cc38bff0f1e1d7f286838ae2bea9a4d5abac0e249e79ad23555b2e"
+  },
+  {
+    "file": "grover-four-qubit.qstudio.zip",
+    "bytes": 3656,
+    "sha256": "c959aa54181c16b62f83054aa4e1688781826f9fd37e2ccdd39a28d7a11523d9"
+  },
+  {
+    "file": "h2-energy-landscape.qstudio.zip",
+    "bytes": 10788,
+    "sha256": "7ec350952152ed8f2fe2e82f00e91e2001ba94d0dc5c02eabfcb7a2d0ab035a0"
+  },
+  {
+    "file": "heisenberg-exchange.qstudio.zip",
+    "bytes": 6777,
+    "sha256": "5fc18b68ad2296e653f50dffc3700aa757d578c8dad7cf3b2f51b8acf3e8cacd"
+  },
+  {
+    "file": "ising-trotter.qstudio.zip",
+    "bytes": 6037,
+    "sha256": "54444225c32c910cf46006cfd2930d7017b90b47e1b75c2e6747efae98a30ed3"
+  },
+  {
+    "file": "molecule-spin-exchange.qstudio.zip",
+    "bytes": 3331,
+    "sha256": "102a78cd7d91cf364f9feb8a883823cb8d479fa27acc693b2a14600aaca2e2a1"
+  },
+  {
+    "file": "parameter-shift.qstudio.zip",
+    "bytes": 5129,
+    "sha256": "db652db7651114e212a87c460915dea5498b074df480d4c10a29250c07b92800"
+  },
+  {
+    "file": "phase-estimation.qstudio.zip",
+    "bytes": 3468,
+    "sha256": "91f712b353bed9f50b1eb22d5c075a2df08b64bd2adec4caa1c93e19ea23e27d"
+  },
+  {
+    "file": "phase-flip-code.qstudio.zip",
+    "bytes": 5786,
+    "sha256": "c2cf093444f23d649a26edc999ddd5c79978d6f1ba0726f417d8df71ac3aadcb"
+  },
+  {
+    "file": "phase-kickback.qstudio.zip",
+    "bytes": 3003,
+    "sha256": "bda67a85fd7470cf6e8c5fff877c109b3827655f8e3fdf12abb5d34870264ed0"
+  },
+  {
+    "file": "qft-round-trip.qstudio.zip",
+    "bytes": 4424,
+    "sha256": "0c8c595a1645a911d4b6651b9c5924049f2b21d07e4a6e83732a0074ca588b84"
+  },
+  {
+    "file": "qiris-30-project-library.zip",
+    "bytes": 173001,
+    "sha256": "2b970c0f63bff59375c2393cbf12f268c2d540f5c363ab3b6df6e03039a560fc"
+  },
+  {
+    "file": "quantum-battery.qstudio.zip",
+    "bytes": 9974,
+    "sha256": "bb83caee8c7b88abd29786349719e5fb5ad86eee87b8ff1b52b7713ff5ae58b7"
+  },
+  {
+    "file": "quantum-kernel-overlap.qstudio.zip",
+    "bytes": 3455,
+    "sha256": "11bf477d2f6a999ce15811dfa1bf464980cffad43f35347f6701591b47403368"
+  },
+  {
+    "file": "quantum-teleportation.qstudio.zip",
+    "bytes": 3242,
+    "sha256": "cf5b2431ca9e199439d1dc3b95a3483dfa16204a9604dec439551697a6059975"
+  },
+  {
+    "file": "rabi-oscillations.qstudio.zip",
+    "bytes": 9576,
+    "sha256": "8f5c6fb206548c44e56670c7c5399f5446500b94339711d3f277614f0738c58c"
+  },
+  {
+    "file": "ramsey-interference.qstudio.zip",
+    "bytes": 9798,
+    "sha256": "df710db1b1a7961b8bd047dafc58a6b4dc7cfcf8a4051b43b6a38eebb31b145d"
+  },
+  {
+    "file": "shor-fifteen.qstudio.zip",
+    "bytes": 12422,
+    "sha256": "cef6be806314779efe8e19fd06736892093d5b8d9b601dede6fd7ca05f70c499"
+  },
+  {
+    "file": "simon-hidden-period.qstudio.zip",
+    "bytes": 3098,
+    "sha256": "ce270464d0aca6694055610199e75437382cf72f54cb32decb9c5fe11b2f6d2c"
+  },
+  {
+    "file": "spin-echo.qstudio.zip",
+    "bytes": 9783,
+    "sha256": "09937d3e3b9875ba8af0cf6269dd7640d5ec6f13017394e4f65127f1778fb2d6"
+  },
+  {
+    "file": "superdense-messages.qstudio.zip",
+    "bytes": 5548,
+    "sha256": "88b044d298c2822fb72d99df7bc3e7dc9ef94b043a2b2d5e9d4fe5758c442114"
+  },
+  {
+    "file": "swap-test.qstudio.zip",
+    "bytes": 3198,
+    "sha256": "fc2013203fb382ee290b95409be7582f8553372d21aabe50a42acf651b6330ef"
+  },
+  {
+    "file": "weighted-maxcut.qstudio.zip",
+    "bytes": 5192,
+    "sha256": "9a3bc1f30c12a4cdbfa8888adebea547e38d841eae1f6feacacbd22f37faac43"
+  },
+  {
+    "file": "Q-Studio-1.1.1-arm64.dmg",
+    "bytes": 227813777,
+    "sha256": "338df737c4dbb8d876cb7dc2f5c189cf55f5a43fb9f8915c1c2a0b715607ac69"
+  },
+  {
+    "file": "Q-Studio-1.1.1-windows-x64-setup.exe",
+    "bytes": 389103982,
+    "sha256": "8268f8f79183ee4d2596f6a5d73f2133f42d72632bf792de31a59461d4170b7f"
+  }
+]
